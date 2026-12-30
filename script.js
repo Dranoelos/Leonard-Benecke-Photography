@@ -9,6 +9,7 @@ function createGalleryFigure(photo) {
     image.height = photo.height;
     image.alt = photo.alt;
     image.loading = "lazy";
+    image.fetchPriority = "low";
     image.decoding = "async";
     figure.dataset.src = photo.src;
     figure.dataset.hidden = String(photo.hidden === true);
@@ -320,32 +321,9 @@ function loadGalleryImage(image) {
 }
 
 function beginGalleryImageLoading() {
-  const deferredImages = Array.from(galleryImages).filter((image) => image.dataset.src);
-
-  if (!deferredImages.length) {
-    return;
-  }
-
-  if (!("IntersectionObserver" in window)) {
-    deferredImages.forEach(loadGalleryImage);
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        loadGalleryImage(entry.target);
-        observer.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "240px 0px" },
-  );
-
-  deferredImages.forEach((image) => observer.observe(image));
+  // Expose all image URLs after the hero starts. Native lazy loading
+  // defers offscreen downloads without requiring scrolling to populate src.
+  galleryImages.forEach(loadGalleryImage);
 }
 
 function waitForHeroVideoBeforeGalleryImages() {

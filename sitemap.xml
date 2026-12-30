@@ -1,7 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://leonardbenecke.de/</loc>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1307525-b09ee7c54489.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1246815-dddb4d0d877a.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1065228-dc44f2ef8e71.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1258037-4e2811971fc1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1180555-e694c4d0f423.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/0025-lucky.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1257676-406badba979c.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1168193-65b5a4f5ef0b.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/0040-goru.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/0045-goru.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/0050-lucky.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1247345-f411ab438aae.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1180579-b3a8d1e787b9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/0060-goru.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1167715-347cc09894ba.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1247092-01a82c4c898c.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1180826-8a3fb0d4a55c.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1261832-fb3faca363c4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1307387-92c8fa3c628b.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1261379-6d2629fbd920.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1258559-76aa8621f656.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/p1024344-2-65348010d207.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1258454-cec955843362.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0020.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0030.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/p1024257-c4e84d47d584.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0010.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0040.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0160.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0060.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/events/p1259984-6a58de2c44b1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/p1003222-613198dbb1d3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://leonardbenecke.de/media/images/portraits/0130.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://leonardbenecke.de/impressum.html</loc>
