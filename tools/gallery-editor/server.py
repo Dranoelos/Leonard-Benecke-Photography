@@ -32,7 +32,7 @@ MAX_REQUEST = 128 * 1024 * 1024
 
 
 def image_assets(photo):
-    return {photo['src']} | ({photo['hdrSrc']} if photo.get('hdrSrc') else set())
+    return {photo[key] for key in ('src', 'hdrSrc', 'preview') if photo.get(key)}
 
 
 def decoded_upload(value):
@@ -179,6 +179,7 @@ def save_changes(request):
                     verified = inspect_hdr(hdr_content)
                     hdr_src = str(path.with_name(path.stem[:80] + '-hdr-' + secrets.token_hex(6) + '.jpg'))
                     uploads.append((ROOT / hdr_src, hdr_content))
+                    photo.pop('preview', None)
                     photo.update(src=new_src, width=width, height=height, hdrSrc=hdr_src, hdrHeadroom=verified['headroom'], sdrMethod='custom-sdr')
             elif src.startswith('upload:'):
                 upload = item.get('upload')

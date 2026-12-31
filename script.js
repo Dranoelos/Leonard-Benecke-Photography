@@ -5,6 +5,7 @@ function createGalleryFigure(photo) {
     const image = document.createElement("img");
     image.dataset.src = photo.src;
     image.dataset.sdrSrc = photo.src;
+    if (photo.preview) image.dataset.preview = photo.preview;
     image.width = photo.width;
     image.height = photo.height;
     image.alt = photo.alt;
@@ -199,28 +200,18 @@ function loadHeroVideo() {
     return;
   }
 
-  const preload = document.createElement("link");
-  preload.rel = "preload";
-  preload.as = "video";
-  preload.href = selectedSource;
-  preload.fetchPriority = "high";
-  document.head.append(preload);
-
   const sdrFallback = isSlowConnection
     ? heroVideo.dataset.lowSdrSrc || heroVideo.dataset.sdrSrc
     : heroVideo.dataset.sdrSrc;
 
   if (prefersHdr && sdrFallback && selectedSource !== sdrFallback) {
     heroVideo.addEventListener("error", () => {
-      preload.href = sdrFallback;
       heroVideo.src = sdrFallback;
-      heroVideo.load();
       heroVideo.play().catch(() => {});
     }, { once: true });
   }
 
   heroVideo.src = selectedSource;
-  heroVideo.load();
   heroVideo.play().catch(() => {});
 }
 
@@ -256,6 +247,7 @@ function loadBehindTheScenesVideos() {
   const observer = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting && target.dataset.poster && !target.poster) target.poster = target.dataset.poster;
         if (isIntersecting) visibleVideos.add(target);
         else visibleVideos.delete(target);
         updatePlayback(target);
@@ -272,6 +264,7 @@ function loadBehindTheScenesVideos() {
     });
     if (observer) observer.observe(video);
     else {
+      if (video.dataset.poster) video.poster = video.dataset.poster;
       visibleVideos.add(video);
       updatePlayback(video);
     }
@@ -316,6 +309,16 @@ function loadGalleryImage(image) {
     return;
   }
 
+  // Keep the editor and lightbox at original resolution. HDR sources
+  // in <picture> still take precedence over the responsive SDR candidates.
+  if (image.dataset.preview && image.closest("[data-gallery-feed]")) {
+    image.sizes = "auto, (max-width: 780px) 50vw, (max-width: 1100px) 34vw, 25vw";
+    image.srcset = image.dataset.preview + " 840w, " + image.dataset.src + " " + image.getAttribute("width") + "w";
+    image.addEventListener("error", () => {
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
+    }, { once: true });
+  }
   image.src = image.dataset.src;
   image.removeAttribute("data-src");
 }
